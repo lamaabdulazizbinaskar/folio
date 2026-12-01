@@ -1,10 +1,10 @@
 # Submission: Folio (lightweight collaborative document editor)
 
-<!-- TODO: fill in the three links below, then delete this comment. -->
+<!-- TODO: add the video link (VIDEO_URL.txt) and the Google Drive folder link, then delete this comment. -->
 
 | | |
 |---|---|
-| **Live app** | `https://<your-app>.onrender.com` (first load after idle can take ~30–50 s on the free tier) |
+| **Live app** | https://folio-5fzf.onrender.com (first load after idle can take ~30–50 s on the free tier) |
 | **Walkthrough video** | see `VIDEO_URL.txt` |
 | **Google Drive folder** | `https://drive.google.com/…` |
 
@@ -31,6 +31,7 @@ The login page has one-click buttons for each account. Use two browser windows (
 | `docs/screenshots/` | Screenshots of the main flows |
 | `VIDEO_URL.txt` | Link to the 3–5 minute walkthrough |
 | `render.yaml` | Deployment config (Render Blueprint) |
+| `.github/workflows/ci.yml` | CI: runs tests and the build on every push |
 | `package.json`, `package-lock.json`, `vite.config.js`, `.env.example` | Build and config |
 
 `node_modules/`, `dist/` and the local database are left out. `npm install` restores them.

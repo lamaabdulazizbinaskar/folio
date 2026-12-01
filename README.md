@@ -2,7 +2,7 @@
 
 Folio is a small full-stack document editor inspired by Google Docs. You can create documents, format them, import files, and share them with other people as **editors** or **viewers**.
 
-- **Live app:** <!-- TODO: paste your deployed URL --> `https://<your-app>.onrender.com`
+- **Live app:** https://folio-5fzf.onrender.com (free tier: the first load after ~15 min idle can take 30–50 s)
 - **Demo accounts** (password `demo1234` for all three):
 
 | Account | Email | What it shows |
