@@ -1,12 +1,10 @@
 # Submission: Folio (lightweight collaborative document editor)
 
-<!-- TODO: add the video link (VIDEO_URL.txt) and the Google Drive folder link, then delete this comment. -->
 
 | | |
 |---|---|
 | **Live app** | https://folio-5fzf.onrender.com (first load after idle can take ~30–50 s on the free tier) |
 | **Walkthrough video** | see `VIDEO_URL.txt` |
-| **Google Drive folder** | `https://drive.google.com/…` |
 
 ## Test accounts (password `demo1234`)
 
