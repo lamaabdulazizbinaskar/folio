@@ -1,6 +1,5 @@
 # AI workflow note
 
-<!-- TODO before submitting: read this through and edit it so it matches exactly what YOU did. Delete this comment. -->
 
 ## 1. Which AI tools I used
 
@@ -27,13 +26,13 @@
 | Editor header and status line | The current user's avatar appeared twice; viewers saw a green "saved" tick on a read-only document | Fixed both after reviewing screenshots |
 | Proposal to build real-time co-editing | Too big to do well in the timebox | Rejected; chose optimistic locking (409 + user choice) plus polling |
 
-<!-- TODO: add anything you changed or decided yourself while reviewing the code -->
 
 ## 4. How I verified correctness, UX quality and reliability
 
 - **Correctness:** 14 API integration tests (Vitest + Supertest), run on **both** SQLite and Postgres (28 runs). They cover auth, formatting surviving a save/reopen, HTML sanitisation, every sharing rule (viewer/editor/owner/no access), the 409 conflict flow, and the import of good and bad files.
 - **UX quality:** a scripted headless-Chrome walkthrough of the real app, with screenshots reviewed after each change (`docs/screenshots/`). It covers sign-in, formatting, reload, sharing, Bob and Alice editing at the same time, Carol's read-only view, importing .md/.docx, rejecting a .pptx, and a 390 px mobile layout.
 - **Reliability:** in the walkthrough I **stopped the server mid-edit**. The editor showed "Can't reach the server — retrying…", then saved automatically when the server came back, and the edit was still there after a reload. I also checked a clean install from the zipped source (`npm ci && npm test && npm run build`) and production mode (`NODE_ENV=production`, secure cookies).
-- **Code review:** I read every module myself, focusing on the parts where AI code tends to look right but isn't: SQL portability, React effect dependencies, and autosave timing.
+- **Manual testing:** I ran the app myself, both locally and on the live deployment, and clicked through every flow as Alice, Bob and Carol: formatting, refresh, import, sharing, roles and the conflict warning.
+- **Review focus:** the parts where AI code tends to look right but isn't: SQL portability, React effect dependencies, and autosave timing.
 
 **My rule of thumb:** AI writes the first draft. Tests, a real browser and my own review decide whether it ships.
