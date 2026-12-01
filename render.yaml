@@ -1,0 +1,17 @@
+# Render Blueprint: one free web service that serves both the API and the built frontend.
+# Storage: set DATABASE_URL to a free Postgres (e.g. Neon) so data survives restarts.
+services:
+  - type: web
+    name: folio
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
